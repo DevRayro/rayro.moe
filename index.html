@@ -1,29 +1,336 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="intro-active">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>rayro.moe</title>
-  <link rel="preload" as="image" href="image.jpeg">
-  <style>
-    html, body {
-      margin: 0;
-      height: 100%;
-      overflow: hidden;
-      background: #000;
-    }
-    /* Image étirée sur tout l'écran (stretch, sans garder les proportions) */
-    img {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: fill;
-      display: block;
-    }
-  </style>
+  <title>~*~ RaYrO.MoE ~*~</title>
+  <meta name="description" content="Le site perso de RaYrO : catgirls, paillettes, musik MIDI et livre d'or. Meilleur affichage en 800x600.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preload" as="image" href="assets/image.jpeg">
+  <link rel="stylesheet" href="style.css">
+  <noscript>
+    <style>
+      #intro { display: none !important; }
+      #site[hidden] { display: block !important; }
+      html.intro-active, html.intro-active body { overflow: auto !important; }
+    </style>
+  </noscript>
 </head>
 <body>
-  <img src="image.jpeg" alt="Deux t-shirts blancs assortis, chacun avec un demi-cœur rouge et un personnage Roblox">
+
+  <!-- ================= INTRO : l'image, le cœur et l'animation ================= -->
+  <div id="intro" class="intro">
+    <p class="sr-only">Photo : deux t-shirts blancs assortis, chacun avec un demi-cœur rouge et un personnage Roblox. Ensemble ils forment un cœur.</p>
+    <div class="checker" id="checker" aria-hidden="true"></div>
+    <div class="intro-stage" id="intro-stage" aria-hidden="true">
+      <div class="intro-full"></div>
+      <div class="half half-left"></div>
+      <div class="half half-right"></div>
+      <svg class="crack" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <polyline points="44.8,0 44.8,27 47.5,32 42.5,38 47.5,44 42,50 47,56 42.5,62 46.5,67 44.8,72 44.8,100" />
+      </svg>
+    </div>
+    <div class="intro-wordart" aria-hidden="true"><span class="wordart" data-text="BiEnVeNuE !!!">BiEnVeNuE !!!</span></div>
+    <button type="button" class="heart-btn" id="heart-btn" aria-label="Clique au milieu du cœur pour entrer sur le site"></button>
+    <p class="intro-hint" id="intro-hint" aria-hidden="true"><span class="glitter glitter-pink">~*~ ClIqUe Au MiLiEu Du ♥ ~*~</span></p>
+    <a class="skip-intro" id="skip-intro" href="#accueil">[ skip intro &gt;&gt; ]</a>
+  </div>
+
+  <!-- ================= LE SITE ================= -->
+  <div id="site" class="site" hidden>
+    <div class="page">
+
+      <header class="banner">
+        <h1 class="site-title">
+          <span class="glitter glitter-pink wordart-glitter">~*~ RaYrO.MoE ~*~</span>
+        </h1>
+        <p class="rainbow-letters subtitle">BiEnVeNuE dAnS mOn UnIvErS kAwAiI !!! nYa~ ♥</p>
+        <marquee class="marquee-top" scrollamount="7">★ ☆ ★ Kikoo !!! Bienvenue sur le site officiel de RaYrO !!! ☆ Signe mon livre d'or sinon je boude &gt;_&lt; ☆ Les catgirls c'est la vie ☆ Site 100% fait main dans le Bloc-notes ☆ Meilleur affichage en 800x600 ★ ☆ ★</marquee>
+      </header>
+
+      <div class="layout">
+
+        <!-- ===== Menu de gauche ===== -->
+        <nav class="sidebar sidebar-left" aria-label="Menu principal">
+          <h2 class="box-title"><span class="glitter glitter-gold">~ MeNu ~</span></h2>
+          <ul class="menu">
+            <li><a href="#accueil"><span class="arrow" aria-hidden="true">►</span> Accueil</a></li>
+            <li><a href="#nekos"><span class="arrow" aria-hidden="true">►</span> Mes NeKoS</a></li>
+            <li><a href="#photo"><span class="arrow" aria-hidden="true">►</span> La PhOtO</a></li>
+            <li><a href="#musik"><span class="arrow" aria-hidden="true">►</span> Ma MuSiK</a></li>
+            <li><a href="#livre-dor"><span class="arrow" aria-hidden="true">►</span> Livre d'Or</a></li>
+            <li><a href="#liens"><span class="arrow" aria-hidden="true">►</span> Liens KoOlS</a></li>
+          </ul>
+
+          <div class="box box-msn">
+            <h2 class="box-title small">~ MSN ~</h2>
+            <p><span class="status-dot" aria-hidden="true"></span> xX-RaYrO-Xx<br><small>(En ligne)</small></p>
+            <p class="tiny">Ajoute-moi lol ^^</p>
+          </div>
+
+          <div class="box box-humeur">
+            <h2 class="box-title small">~ MoN hUmEuR ~</h2>
+            <p class="humeur">KaWaIi <span aria-hidden="true">(=^･ω･^=)</span></p>
+            <p class="tiny">J'écoute : <em>neko_party.mid</em></p>
+          </div>
+
+          <p class="new-badge blink" aria-hidden="true">NEW !!!</p>
+        </nav>
+
+        <!-- ===== Contenu principal ===== -->
+        <main class="content" id="main">
+
+          <section id="accueil" class="section" tabindex="-1">
+            <h2 class="section-title"><span class="glitter glitter-blue">~*~ QuI sUiS-jE ?? ~*~</span></h2>
+            <p class="intro-text">
+              <span class="big-letter">K</span>ikoo tout le monde !!! <span aria-hidden="true">^^</span>
+              Bienvenue sur mon site perso, codé <u>à la main</u> dans le Bloc-notes (si si je te jure) !!!
+              Ici tu trouveras mes <b>nekos</b> préférées, ma <i>musik</i> et plein de trucs trop bi1.
+              <span class="rainbow-letters">N'oublie pas de signer mon livre d'or !!!</span>
+              Sinon je boude <span aria-hidden="true">&gt;_&lt;</span>
+            </p>
+            <p class="center"><span class="hot">♥ ♥ ♥</span> Ce site est en construction depuis 2003 lol <span class="hot">♥ ♥ ♥</span></p>
+            <div class="construction" role="img" aria-label="Site en construction">
+              <span class="construction-text">⚠ EN CONSTRUCTION ⚠</span>
+            </div>
+            <hr class="rainbow-hr">
+          </section>
+
+          <section id="nekos" class="section" tabindex="-1">
+            <h2 class="section-title"><span class="glitter glitter-purple">~*~ MeS cAtGiRlS pRéFéRéEs ~*~</span></h2>
+            <p class="center tiny">(clique dessus pour leur faire un câlin !!!)</p>
+            <div class="nekos">
+              <figure class="neko" style="--hair:#ff7ac6;--hair-dark:#c2187a;--eyes:#ff2e93;--dress:#ffe14d;--dress-dark:#d4a300">
+                <button type="button" class="neko-btn" data-nya="nya~ ♥" aria-label="Faire un câlin à Mimi">
+                  <svg class="catgirl dance-bounce" viewBox="0 0 200 250" aria-hidden="true"><use href="#catgirl"/></svg>
+                </button>
+                <figcaption><span class="glitter glitter-pink neko-name">MiMi</span><br>aime : les câlins et le lait fraise</figcaption>
+              </figure>
+              <figure class="neko" style="--hair:#5b5bff;--hair-dark:#22228f;--eyes:#ffd400;--dress:#1b1b3a;--dress-dark:#000;--bow:inline">
+                <button type="button" class="neko-btn" data-nya="zzZZzz... nya ?" aria-label="Faire un câlin à Luna">
+                  <svg class="catgirl dance-wiggle" viewBox="0 0 200 250" aria-hidden="true"><use href="#catgirl"/></svg>
+                </button>
+                <figcaption><span class="glitter glitter-blue neko-name">LuNa</span><br>dort 23h sur 24</figcaption>
+              </figure>
+              <figure class="neko" style="--hair:#a8662e;--hair-dark:#5c3110;--eyes:#3fbf3f;--dress:#ff5c5c;--dress-dark:#b31212;--open:none;--wink:inline">
+                <button type="button" class="neko-btn" data-nya="c'est pas moi qui ai volé les croquettes !!!" aria-label="Faire un câlin à Noisette">
+                  <svg class="catgirl dance-spin" viewBox="0 0 200 250" aria-hidden="true"><use href="#catgirl"/></svg>
+                </button>
+                <figcaption><span class="glitter glitter-gold neko-name">NoIsEtTe</span><br>vole les croquettes</figcaption>
+              </figure>
+              <figure class="neko" style="--hair:#f2f2ff;--hair-dark:#8f8fb8;--eyes:#29c5ff;--dress:#7ef9ff;--dress-dark:#1a9aa8;--bow:inline">
+                <button type="button" class="neko-btn" data-nya="brrr il fait froid nya~" aria-label="Faire un câlin à Yuki">
+                  <svg class="catgirl dance-jump" viewBox="0 0 200 250" aria-hidden="true"><use href="#catgirl"/></svg>
+                </button>
+                <figcaption><span class="glitter glitter-silver neko-name">YuKi</span><br>reine des glaçons</figcaption>
+              </figure>
+            </div>
+            <hr class="rainbow-hr">
+          </section>
+
+          <section id="photo" class="section" tabindex="-1">
+            <h2 class="section-title"><span class="glitter glitter-pink">♥ La PhOtO dU jOuR ♥</span></h2>
+            <div class="photo-frame">
+              <img src="assets/image.jpeg" width="368" height="409" alt="Deux t-shirts blancs assortis avec un demi-cœur rouge et un personnage Roblox chacun" loading="lazy">
+            </div>
+            <p class="center rainbow-letters">Ces t-shirts sont trop bi1 ♥ 4 EvEr ♥</p>
+            <hr class="rainbow-hr">
+          </section>
+
+          <section id="musik" class="section" tabindex="-1">
+            <h2 class="section-title"><span class="glitter glitter-green">♫ Ma MuSiK ♫</span></h2>
+            <div class="player">
+              <div class="player-bar">RaYrAmP v2.0 - lecteur MIDI</div>
+              <div class="player-screen">
+                <marquee scrollamount="3" class="player-title">♫ 01. RaYrO - neko_party.mid (128 kbps) ♫ ~ ambiance kawaii garantie ~</marquee>
+                <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+              <div class="player-buttons">
+                <button type="button" class="btn98" id="music-toggle" aria-pressed="false">▶ Play</button>
+                <button type="button" class="btn98" id="sfx-toggle" aria-pressed="true">🔊 Sons : ON</button>
+              </div>
+            </div>
+            <p class="tiny center">La musique MIDI se lance toute seule parce que c'était la loi en 2003.</p>
+            <hr class="rainbow-hr">
+          </section>
+
+          <section id="livre-dor" class="section" tabindex="-1">
+            <h2 class="section-title"><span class="glitter glitter-gold">~*~ LiVrE d'Or ~*~</span></h2>
+            <form class="guestbook-form" id="guestbook-form">
+              <label for="gb-name">Ton pseudo :</label>
+              <input id="gb-name" name="name" type="text" maxlength="30" required autocomplete="nickname" placeholder="xX_Sakura_Xx">
+              <label for="gb-msg">Ton message :</label>
+              <textarea id="gb-msg" name="msg" rows="3" maxlength="300" required placeholder="trop bi1 ton site !!!"></textarea>
+              <button type="submit" class="btn98">✉ Envoyer !!!</button>
+            </form>
+            <ol class="guestbook" id="guestbook" reversed></ol>
+            <hr class="rainbow-hr">
+          </section>
+
+          <section id="liens" class="section" tabindex="-1">
+            <h2 class="section-title"><span class="glitter glitter-blue">~*~ LiEnS KoOlS ~*~</span></h2>
+            <ul class="cool-links">
+              <li><a href="https://www.spacejam.com/1996/" target="_blank" rel="noopener noreferrer">Le site de Space Jam (il date de 1996 et il marche encore !!!)</a></li>
+              <li><a href="https://www.cameronsworld.net/" target="_blank" rel="noopener noreferrer">Cameron's World (un musée de GeoCities)</a></li>
+              <li><a href="https://neocities.org/" target="_blank" rel="noopener noreferrer">Neocities (fais ton site perso toi aussi)</a></li>
+              <li><a href="https://web.archive.org/" target="_blank" rel="noopener noreferrer">La Wayback Machine</a></li>
+            </ul>
+            <div class="buttons88" aria-label="Badges">
+              <span class="b88 b88-a">NOTEPAD<br>POWERED</span>
+              <span class="b88 b88-b">CATGIRL<br>APPROVED</span>
+              <span class="b88 b88-c">Y2K<br>COMPLIANT</span>
+              <span class="b88 b88-d">800x600<br>BEST VIEW</span>
+              <span class="b88 b88-e">NO WEB<br>2.0 !!!</span>
+              <span class="b88 b88-f">♥ HTML ♥<br>4.01</span>
+            </div>
+          </section>
+
+        </main>
+
+        <!-- ===== Colonne de droite ===== -->
+        <aside class="sidebar sidebar-right" aria-label="Infos du site">
+          <div class="box box-counter">
+            <h2 class="box-title small">~ CoMpTeUr ~</h2>
+            <p>Tu es le visiteur n°</p>
+            <p class="counter" id="counter" aria-live="off">000000</p>
+          </div>
+
+          <div class="box box-online">
+            <p><b>Qui est en ligne ?</b><br>1 personne (toi lol)</p>
+          </div>
+
+          <form class="box box-poll" id="poll">
+            <fieldset>
+              <legend class="box-title small">~ SoNdAgE ~</legend>
+              <p>Tu préfères :</p>
+              <label><input type="radio" name="poll" value="chats" required> les chats</label>
+              <label><input type="radio" name="poll" value="catgirls"> les catgirls</label>
+              <label><input type="radio" name="poll" value="deux"> les deux !!!</label>
+              <button type="submit" class="btn98">Voter</button>
+            </fieldset>
+          </form>
+
+          <div class="box box-webring">
+            <h2 class="box-title small">~ WeBrInG ~</h2>
+            <p class="webring">
+              <a href="#" data-alert="webring">◄ préc</a> |
+              <a href="#" data-alert="webring">suiv ►</a>
+            </p>
+            <p class="tiny center">🐾 NeKo WeBrInG 🐾</p>
+          </div>
+
+          <p class="center"><a href="#" data-alert="favoris" class="fav-link">★ Ajoute ce site à tes favoris !!! ★</a></p>
+
+          <div class="mini-nekos" aria-hidden="true">
+            <svg class="catgirl dance-bounce" viewBox="0 0 200 250" style="--hair:#ff9b3d;--hair-dark:#b3520a;--eyes:#7a29ff;--dress:#ff7ac6;--dress-dark:#c2187a"><use href="#catgirl"/></svg>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="footer">
+        <marquee scrollamount="4" behavior="alternate" class="marquee-footer">♥ Merci de ta visite !!! Reviens vite nya~ ♥</marquee>
+        <p>© 2003-2026 RaYrO ~ Tous droits réservés ~ <b class="blink">NE VOLE PAS MON DESIGN !!!</b></p>
+        <p class="tiny">Meilleur affichage en 800x600 avec Internet Explorer 6.0 ~ Dernière mise à jour : 21/10/2003</p>
+        <p><a href="#accueil">▲ Retour en haut ▲</a></p>
+      </footer>
+    </div>
+
+    <!-- Mascotte façon assistant de bureau -->
+    <div class="mascot" id="mascot">
+      <p class="mascot-bubble" id="mascot-bubble">nya~ ♥</p>
+      <svg class="catgirl mascot-girl" viewBox="0 0 200 250" aria-hidden="true" style="--hair:#ff5cb8;--hair-dark:#a3005c;--eyes:#29c5ff;--dress:#b45cff;--dress-dark:#5c1aa3;--bow:inline"><use href="#catgirl"/></svg>
+      <button type="button" class="mascot-close" id="mascot-close" aria-label="Fermer la mascotte">×</button>
+    </div>
+  </div>
+
+  <!-- ================= Boîtes de dialogue façon Windows 98 ================= -->
+  <dialog class="win98" id="dialog" aria-labelledby="dialog-title">
+    <div class="win98-title">
+      <span id="dialog-title">Message</span>
+      <button type="button" class="win98-x" data-close aria-label="Fermer">×</button>
+    </div>
+    <div class="win98-body">
+      <span class="win98-icon" id="dialog-icon" aria-hidden="true">⚠</span>
+      <p id="dialog-msg"></p>
+    </div>
+    <div class="win98-actions" id="dialog-actions">
+      <button type="button" class="btn98" data-close>OK</button>
+    </div>
+  </dialog>
+
+  <!-- ================= Dessin de la catgirl (réutilisé partout) ================= -->
+  <svg width="0" height="0" class="svg-defs" aria-hidden="true" focusable="false">
+    <symbol id="catgirl" viewBox="0 0 200 250">
+      <!-- queue -->
+      <path d="M134 205 C 178 200, 192 156, 174 124 C 167 111, 180 100, 188 112" fill="none" stroke="#2a0a22" stroke-width="15" stroke-linecap="round"/>
+      <path d="M134 205 C 178 200, 192 156, 174 124 C 167 111, 180 100, 188 112" fill="none" style="stroke:var(--hair)" stroke-width="9" stroke-linecap="round"/>
+      <!-- cheveux arrière -->
+      <path d="M44 96 C 30 150, 36 196, 62 206 L 138 206 C 164 196, 170 150, 156 96 Z" style="fill:var(--hair-dark)" stroke="#2a0a22" stroke-width="3"/>
+      <!-- jambes et chaussures -->
+      <rect x="80" y="222" width="12" height="16" fill="#ffe2d0" stroke="#2a0a22" stroke-width="2.5"/>
+      <rect x="108" y="222" width="12" height="16" fill="#ffe2d0" stroke="#2a0a22" stroke-width="2.5"/>
+      <ellipse cx="85" cy="241" rx="11" ry="6" fill="#2a0a22"/>
+      <ellipse cx="115" cy="241" rx="11" ry="6" fill="#2a0a22"/>
+      <!-- robe -->
+      <path d="M72 160 L 128 160 L 152 226 L 48 226 Z" style="fill:var(--dress)" stroke="#2a0a22" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M48 226 q 6.5 9 13 0 q 6.5 9 13 0 q 6.5 9 13 0 q 6.5 9 13 0 q 6.5 9 13 0 q 6.5 9 13 0 q 6.5 9 13 0 q 6.5 9 13 0" fill="#fff" stroke="#2a0a22" stroke-width="2.5"/>
+      <path d="M88 168 L 100 182 L 112 168" fill="none" style="stroke:var(--dress-dark)" stroke-width="4" stroke-linejoin="round"/>
+      <!-- bras levés (pose "nya") -->
+      <path d="M76 168 C 62 162, 54 150, 52 136" fill="none" stroke="#2a0a22" stroke-width="13" stroke-linecap="round"/>
+      <path d="M76 168 C 62 162, 54 150, 52 136" fill="none" style="stroke:var(--dress)" stroke-width="8" stroke-linecap="round"/>
+      <path d="M124 168 C 138 162, 146 150, 148 136" fill="none" stroke="#2a0a22" stroke-width="13" stroke-linecap="round"/>
+      <path d="M124 168 C 138 162, 146 150, 148 136" fill="none" style="stroke:var(--dress)" stroke-width="8" stroke-linecap="round"/>
+      <!-- cou + collier à grelot -->
+      <rect x="90" y="142" width="20" height="18" fill="#ffe2d0" stroke="#2a0a22" stroke-width="2.5"/>
+      <rect x="80" y="152" width="40" height="8" rx="3" fill="#e8003d" stroke="#2a0a22" stroke-width="2.5"/>
+      <circle cx="100" cy="164" r="6" fill="#ffd400" stroke="#2a0a22" stroke-width="2.5"/>
+      <!-- oreilles de chat -->
+      <path d="M54 72 L 44 14 L 92 50 Z" style="fill:var(--hair)" stroke="#2a0a22" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M58 62 L 53 30 L 80 51 Z" fill="#ffadd6"/>
+      <path d="M146 72 L 156 14 L 108 50 Z" style="fill:var(--hair)" stroke="#2a0a22" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M142 62 L 147 30 L 120 51 Z" fill="#ffadd6"/>
+      <!-- visage -->
+      <path d="M50 92 C 50 50, 150 50, 150 92 C 150 128, 126 150, 100 150 C 74 150, 50 128, 50 92 Z" fill="#ffe2d0" stroke="#2a0a22" stroke-width="3"/>
+      <!-- frange -->
+      <path d="M46 98 C 38 40, 162 40, 154 98 L 146 84 L 140 100 L 128 80 L 118 98 L 106 78 L 98 96 L 88 78 L 78 98 L 70 82 L 60 100 L 54 86 Z" style="fill:var(--hair)" stroke="#2a0a22" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M48 92 C 40 120, 44 150, 58 168 C 60 140, 60 116, 62 100 Z" style="fill:var(--hair)" stroke="#2a0a22" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M152 92 C 160 120, 156 150, 142 168 C 140 140, 140 116, 138 100 Z" style="fill:var(--hair)" stroke="#2a0a22" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M80 58 q 12 -8 26 -4" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+      <!-- nœud (optionnel) -->
+      <g style="display:var(--bow, none)">
+        <path d="M118 52 L 138 40 L 140 64 Z M118 52 L 100 38 L 98 62 Z" fill="#ff2e6e" stroke="#2a0a22" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="119" cy="52" r="5" fill="#ff7aa3" stroke="#2a0a22" stroke-width="2.5"/>
+      </g>
+      <!-- œil gauche (ouvert ou clin d'œil) -->
+      <g style="display:var(--open, inline)">
+        <ellipse cx="80" cy="116" rx="11" ry="14" fill="#1b0b2e"/>
+        <ellipse cx="80" cy="119" rx="8" ry="10" style="fill:var(--eyes)"/>
+        <circle cx="76" cy="110" r="4.5" fill="#fff"/>
+        <circle cx="84" cy="123" r="2" fill="#fff"/>
+      </g>
+      <path style="display:var(--wink, none)" d="M68 118 Q 80 108 92 118" fill="none" stroke="#1b0b2e" stroke-width="4" stroke-linecap="round"/>
+      <path d="M67 104 Q 80 96 94 104" fill="none" stroke="#1b0b2e" stroke-width="4" stroke-linecap="round"/>
+      <!-- œil droit -->
+      <ellipse cx="120" cy="116" rx="11" ry="14" fill="#1b0b2e"/>
+      <ellipse cx="120" cy="119" rx="8" ry="10" style="fill:var(--eyes)"/>
+      <circle cx="116" cy="110" r="4.5" fill="#fff"/>
+      <circle cx="124" cy="123" r="2" fill="#fff"/>
+      <path d="M106 104 Q 120 96 133 104" fill="none" stroke="#1b0b2e" stroke-width="4" stroke-linecap="round"/>
+      <!-- joues + bouche ":3" -->
+      <ellipse cx="66" cy="133" rx="8" ry="4" fill="#ff7fb5" opacity=".75"/>
+      <ellipse cx="134" cy="133" rx="8" ry="4" fill="#ff7fb5" opacity=".75"/>
+      <path d="M91 134 Q 95.5 141 100 134 Q 104.5 141 109 134" fill="none" stroke="#2a0a22" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M95 137.5 l 1.8 4 l 1.8 -3.4" fill="#fff" stroke="#2a0a22" stroke-width="1.2"/>
+      <!-- mains en pattes de chat -->
+      <circle cx="52" cy="132" r="11" fill="#fff" stroke="#2a0a22" stroke-width="3"/>
+      <circle cx="148" cy="132" r="11" fill="#fff" stroke="#2a0a22" stroke-width="3"/>
+      <g fill="#ff7fb5">
+        <circle cx="52" cy="135" r="4"/><circle cx="46" cy="127" r="2"/><circle cx="52" cy="125" r="2"/><circle cx="58" cy="127" r="2"/>
+        <circle cx="148" cy="135" r="4"/><circle cx="142" cy="127" r="2"/><circle cx="148" cy="125" r="2"/><circle cx="154" cy="127" r="2"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <script src="script.js"></script>
 </body>
 </html>
