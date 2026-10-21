@@ -212,12 +212,20 @@
     }, 10000);
   }
 
+  // La reine des tsundere : Tohsaka Rin (fan art maison, voir _tools/generate-tohsaka.mjs)
   function tsundere() {
     E.find('baka');
-    Sound.sfx.meow();
-    const image = { src: img('black-cat.png'), alt: 'Black Cat, une catgirl chibi qui fait la tête' };
-    alert98('Tsundere.exe', "B-b-baka !!! C'est pas comme si j'étais contente que tu sois sur mon site hein !!! >///<", {
-      image,
+    Sound.sfx.boing();
+    const hmph = {
+      src: new URL('assets/tohsaka-hmph.svg', document.baseURI).href,
+      alt: 'Tohsaka Rin, les bras croisés, qui boude en regardant ailleurs',
+    };
+    const panic = {
+      src: new URL('assets/tohsaka-panic.svg', document.baseURI).href,
+      alt: 'Tohsaka Rin, toute rouge de gêne',
+    };
+    alert98('Tohsaka.exe', "B-b-baka !!! C'est pas comme si j'étais contente que tu sois sur mon site hein !!! Hmph. >///<", {
+      image: hmph,
       sound: false,
       buttons: [
         { label: 'Gomen ne...' },
@@ -225,7 +233,7 @@
           label: "T'es mignonne quand tu boudes",
           onClick: () => setTimeout(() => {
             Sound.sfx.boing();
-            alert98('Tsundere.exe', 'N-N-NANI ?!? ... ... ... baka. >//////<', { image, sound: false });
+            alert98('Tohsaka.exe', 'N-N-NANI ?!? ... ... ... urusai urusai urusai !!! BAKA. >//////<', { image: panic, sound: false });
           }, 200),
         },
       ],
