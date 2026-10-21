@@ -1,10 +1,45 @@
 <!DOCTYPE html>
+<!--
+  ~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~
+
+            /\                /\
+           /  \   ________   /  \
+          / /\ \.'        './ /\ \
+         / /  \/            \/  \ \
+        | |   /  .~~.  .~~.  \   | |
+        | |  |  /    \/    \  |  | |
+         \ \ | |  __      __  | | / /
+          \ \| | /  \    /  \ | |/ /
+           \ | || () |  | () || | /
+            \|  \ \__/  \__/ /  |/
+             |    ~~   w   ~~   |
+             |  ///        ///  |
+              \     \_/\_/     /
+               '.            .'
+                 '~.______.~'
+                   ~ nya ~
+
+     KiKoO lE fOuInEuR !!!
+     T'es en train de lire le code source de rayro.moe ??? (=^･ω･^=)
+
+     Puisque t'es là, voici un secret :
+     le mot magique c'est   o n i g i r i
+     Tape-le sur le site (au clavier, pas dans un champ texte) nya~
+
+     Site codé à la main dans le Bloc-notes depuis 2003 (presque).
+     P.S. : ouvre aussi la console, quelqu'un t'y attend...
+
+  ~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~
+-->
 <html lang="fr" class="intro-active">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>~*~ RaYrO.MoE ~*~</title>
   <meta name="description" content="Le site perso de RaYrO : catgirls, paillettes, musik MIDI et livre d'or. Meilleur affichage en 800x600.">
+  <meta name="author" content="xX-RaYrO-Xx">
+  <meta name="generator" content="Bloc-notes de Windows 98 (version piratée lol)">
+  <meta name="keywords" content="catgirl, neko, nya, kawaii, moe, anime, manga, otaku, desu, senpai, paillettes, skyblog, msn, wizz, gratuit, telecharger, pokemon, dbz, naruto, catgirl, catgirl, catgirl">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preload" as="image" href="assets/image.jpeg">
   <link rel="stylesheet" href="style.css">
@@ -41,6 +76,7 @@
     <div class="page">
 
       <header class="banner">
+        <!-- triple-clic sur le titre = surprise (chut) -->
         <h1 class="site-title">
           <span class="glitter glitter-pink wordart-glitter">~*~ RaYrO.MoE ~*~</span>
         </h1>
@@ -74,7 +110,7 @@
             <p class="tiny">J'écoute : <em>neko_party.mid</em></p>
           </div>
 
-          <p class="new-badge blink" aria-hidden="true">NEW !!!</p>
+          <button type="button" class="new-badge" id="new-badge"><span class="blink">NEW !!!</span></button>
         </nav>
 
         <!-- ===== Contenu principal ===== -->
@@ -100,29 +136,41 @@
             <h2 class="section-title"><span class="glitter glitter-purple">~*~ MeS cAtGiRlS pRéFéRéEs ~*~</span></h2>
             <p class="center tiny">(clique dessus pour leur faire un câlin !!!)</p>
             <div class="nekos">
-              <figure class="neko" style="--hair:#ff7ac6;--hair-dark:#c2187a;--eyes:#ff2e93;--dress:#ffe14d;--dress-dark:#d4a300">
-                <button type="button" class="neko-btn" data-nya="nya~ ♥" aria-label="Faire un câlin à Mimi">
-                  <svg class="catgirl dance-bounce" viewBox="0 0 200 250" aria-hidden="true"><use href="#catgirl"/></svg>
+              <figure class="neko" style="--hair:#5bc8e8">
+                <button type="button" class="neko-btn" data-nya="nya~ ♥ je suis la mascotte de Wikipédia !" aria-label="Faire un câlin à Wikipe-tan">
+                  <img class="dance-bounce" src="assets/catgirls/neko-wikipe-tan.png" width="500" height="476" alt="Wikipe-tan en version catgirl, en tenue de soubrette" loading="lazy">
                 </button>
-                <figcaption><span class="glitter glitter-pink neko-name">MiMi</span><br>aime : les câlins et le lait fraise</figcaption>
+                <figcaption><span class="glitter glitter-blue neko-name">WiKiPe-TaN</span><br>la mascotte de Wikipédia version neko (2007)<br><small class="credit">dessin : Kasuga · CC BY-SA 3.0</small></figcaption>
               </figure>
-              <figure class="neko" style="--hair:#5b5bff;--hair-dark:#22228f;--eyes:#ffd400;--dress:#1b1b3a;--dress-dark:#000;--bow:inline">
-                <button type="button" class="neko-btn" data-nya="zzZZzz... nya ?" aria-label="Faire un câlin à Luna">
-                  <svg class="catgirl dance-wiggle" viewBox="0 0 200 250" aria-hidden="true"><use href="#catgirl"/></svg>
+              <figure class="neko" style="--hair:#2a5bd7">
+                <button type="button" class="neko-btn" data-nya="nyaaa~ j'ai cours demain..." aria-label="Faire un câlin à WikiNeko-tan">
+                  <img class="dance-wiggle" src="assets/catgirls/wikineko-tan.jpg" width="330" height="468" alt="WikiNeko-tan, une catgirl aux cheveux bleus en uniforme marin" loading="lazy">
                 </button>
-                <figcaption><span class="glitter glitter-blue neko-name">LuNa</span><br>dort 23h sur 24</figcaption>
+                <figcaption><span class="glitter glitter-silver neko-name">WiKiNeKo-TaN</span><br>uniforme marin = trop kawaii<br><small class="credit">dessin : Symbianhachijyuu · CC BY-SA 3.0</small></figcaption>
               </figure>
-              <figure class="neko" style="--hair:#a8662e;--hair-dark:#5c3110;--eyes:#3fbf3f;--dress:#ff5c5c;--dress-dark:#b31212;--open:none;--wink:inline">
-                <button type="button" class="neko-btn" data-nya="c'est pas moi qui ai volé les croquettes !!!" aria-label="Faire un câlin à Noisette">
-                  <svg class="catgirl dance-spin" viewBox="0 0 200 250" aria-hidden="true"><use href="#catgirl"/></svg>
+              <figure class="neko" style="--hair:#e8003d">
+                <button type="button" class="neko-btn" data-nya="hmpf !!! touche pas >:(" aria-label="Faire un câlin à Black Cat">
+                  <img class="dance-jump" src="assets/catgirls/black-cat.png" width="330" height="391" alt="Black Cat, une catgirl chibi en robe rouge qui fait la tête" loading="lazy">
                 </button>
-                <figcaption><span class="glitter glitter-gold neko-name">NoIsEtTe</span><br>vole les croquettes</figcaption>
+                <figcaption><span class="glitter glitter-pink neko-name">BlAcK CaT</span><br>toujours de mauvaise humeur (2008)<br><small class="credit">dessin : Silveira · CC BY-SA 3.0</small></figcaption>
               </figure>
-              <figure class="neko" style="--hair:#f2f2ff;--hair-dark:#8f8fb8;--eyes:#29c5ff;--dress:#7ef9ff;--dress-dark:#1a9aa8;--bow:inline">
-                <button type="button" class="neko-btn" data-nya="brrr il fait froid nya~" aria-label="Faire un câlin à Yuki">
-                  <svg class="catgirl dance-jump" viewBox="0 0 200 250" aria-hidden="true"><use href="#catgirl"/></svg>
+              <figure class="neko" style="--hair:#1fa89a">
+                <button type="button" class="neko-btn" data-nya="nya~ (version Mac lol)" aria-label="Faire un câlin à OSX-tan">
+                  <img class="dance-spin pixel" src="assets/catgirls/osx-tan.gif" width="100" height="100" alt="OSX-tan, une OS-tan catgirl aux cheveux verts" loading="lazy">
                 </button>
-                <figcaption><span class="glitter glitter-silver neko-name">YuKi</span><br>reine des glaçons</figcaption>
+                <figcaption><span class="glitter glitter-green neko-name">OSX-TaN</span><br>une OS-tan, LE meme otaku des années 2000<br><small class="credit">dessin : C-Chan · CC BY-SA 3.0</small></figcaption>
+              </figure>
+              <figure class="neko" style="--hair:#888">
+                <button type="button" class="neko-btn" data-nya="...nya ?" aria-label="Faire un câlin à Neko croquis">
+                  <img class="dance-wiggle" src="assets/catgirls/neko-sketch.png" width="330" height="393" alt="Croquis au crayon d'une catgirl aux cheveux en bataille" loading="lazy">
+                </button>
+                <figcaption><span class="glitter glitter-silver neko-name">NeKo CrOqUiS</span><br>trouvée sur un forum de dessin (2015)<br><small class="credit">dessin : Kiri Jolly · CC BY 3.0</small></figcaption>
+              </figure>
+              <figure class="neko" style="--hair:#b45cff">
+                <button type="button" class="neko-btn" data-nya="joyeux anniv' !!! nya~" aria-label="Faire un câlin à la neko d'anniversaire">
+                  <img class="dance-bounce" src="assets/catgirls/neko-birthday.png" width="500" height="401" alt="Dessin chibi d'une catgirl en robe noire à une fête d'anniversaire avec des ballons" loading="lazy">
+                </button>
+                <figcaption><span class="glitter glitter-purple neko-name">NeKo D'aNnIv</span><br>joyeux anniversaire à moi-même (2007)<br><small class="credit">dessin : Mushii · CC BY-SA 4.0</small></figcaption>
               </figure>
             </div>
             <hr class="rainbow-hr">
@@ -163,7 +211,7 @@
               <textarea id="gb-msg" name="msg" rows="3" maxlength="300" required placeholder="trop bi1 ton site !!!"></textarea>
               <button type="submit" class="btn98">✉ Envoyer !!!</button>
             </form>
-            <ol class="guestbook" id="guestbook" reversed></ol>
+            <ol class="guestbook" id="guestbook"></ol>
             <hr class="rainbow-hr">
           </section>
 
@@ -183,6 +231,22 @@
               <span class="b88 b88-e">NO WEB<br>2.0 !!!</span>
               <span class="b88 b88-f">♥ HTML ♥<br>4.01</span>
             </div>
+
+            <div class="credits" id="credits">
+              <h3 class="credits-title">~ CrÉdItS dEs DeSsInS ~</h3>
+              <p class="tiny">Les catgirls viennent de <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> (images redimensionnées). Merci aux artistes !!!</p>
+              <ul class="tiny">
+                <li><a href="https://commons.wikimedia.org/wiki/File:Neko_Wikipe-tan.png" target="_blank" rel="noopener noreferrer">Neko Wikipe-tan</a> (et <a href="https://commons.wikimedia.org/wiki/File:Neko_Wikipe-tan_crop.png" target="_blank" rel="noopener noreferrer">sa version recadrée</a>) par Kasuga, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:WikiNeko-Tan.jpg" target="_blank" rel="noopener noreferrer">WikiNeko-Tan</a> par Symbianhachijyuu, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:Black_cat.svg" target="_blank" rel="noopener noreferrer">Black cat</a> et <a href="https://commons.wikimedia.org/wiki/File:White_bunny.svg" target="_blank" rel="noopener noreferrer">White bunny</a> par Silveira, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:OSX-tan.gif" target="_blank" rel="noopener noreferrer">OSX-tan</a> par C-Chan, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:Neko_1.png" target="_blank" rel="noopener noreferrer">Neko 1</a> par Kiri Jolly, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a></li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:Taichi_niisama_otanjoubi.png" target="_blank" rel="noopener noreferrer">Taichi niisama otanjoubi</a> par Mushii, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:Wikitsune.png" target="_blank" rel="noopener noreferrer">Wikitsune</a> par EmuAGR, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:95OSR2.png" target="_blank" rel="noopener noreferrer">OS-tan 95 OSR2</a> par NewYinzer, domaine public</li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:Hatena-tan_trimmed.png" target="_blank" rel="noopener noreferrer">Hatena-tan</a> par km37, libre de droits</li>
+              </ul>
+            </div>
           </section>
 
         </main>
@@ -192,7 +256,8 @@
           <div class="box box-counter">
             <h2 class="box-title small">~ CoMpTeUr ~</h2>
             <p>Tu es le visiteur n°</p>
-            <p class="counter" id="counter" aria-live="off">000000</p>
+            <!-- ce compteur est très fragile, ne clique pas trop dessus stp -->
+            <button type="button" class="counter" id="counter">000000</button>
           </div>
 
           <div class="box box-online">
@@ -221,9 +286,10 @@
 
           <p class="center"><a href="#" data-alert="favoris" class="fav-link">★ Ajoute ce site à tes favoris !!! ★</a></p>
 
-          <div class="mini-nekos" aria-hidden="true">
-            <svg class="catgirl dance-bounce" viewBox="0 0 200 250" style="--hair:#ff9b3d;--hair-dark:#b3520a;--eyes:#7a29ff;--dress:#ff7ac6;--dress-dark:#c2187a"><use href="#catgirl"/></svg>
-          </div>
+          <figure class="mini-neko">
+            <img class="dance-bounce" src="assets/catgirls/wikitsune.png" width="330" height="330" alt="Wikitsune, une fille-renard aux cheveux roux assise sur le logo de Wikipédia" loading="lazy">
+            <figcaption class="tiny">+ une kitsune en bonus lol<br><small class="credit">dessin : EmuAGR · CC BY-SA 3.0</small></figcaption>
+          </figure>
         </aside>
       </div>
 
@@ -231,15 +297,30 @@
         <marquee scrollamount="4" behavior="alternate" class="marquee-footer">♥ Merci de ta visite !!! Reviens vite nya~ ♥</marquee>
         <p>© 2003-2026 RaYrO ~ Tous droits réservés ~ <b class="blink">NE VOLE PAS MON DESIGN !!!</b></p>
         <p class="tiny">Meilleur affichage en 800x600 avec Internet Explorer 6.0 ~ Dernière mise à jour : 21/10/2003</p>
-        <p><a href="#accueil">▲ Retour en haut ▲</a></p>
+        <p><a href="#accueil">▲ Retour en haut ▲</a> <a href="zone-secrete-nya/" class="lien-cache">.</a></p>
+        <p class="texte-invisible" id="texte-invisible">psst... t'as fait Ctrl+A hein ? Essaie le Konami code : ↑ ↑ ↓ ↓ ← → ← → B A</p>
       </footer>
     </div>
 
-    <!-- Mascotte façon assistant de bureau -->
+    <!-- Mascotte façon assistant de bureau (elle n'aime pas trop qu'on la tripote) -->
     <div class="mascot" id="mascot">
       <p class="mascot-bubble" id="mascot-bubble">nya~ ♥</p>
-      <svg class="catgirl mascot-girl" viewBox="0 0 200 250" aria-hidden="true" style="--hair:#ff5cb8;--hair-dark:#a3005c;--eyes:#29c5ff;--dress:#b45cff;--dress-dark:#5c1aa3;--bow:inline"><use href="#catgirl"/></svg>
+      <button type="button" class="mascot-btn" id="mascot-btn" aria-label="Caresser la mascotte">
+        <img class="mascot-girl" src="assets/catgirls/neko-wikipe-tan.png" width="500" height="476" alt="">
+      </button>
       <button type="button" class="mascot-close" id="mascot-close" aria-label="Fermer la mascotte">×</button>
+    </div>
+
+    <!-- ============================================================
+         psst, toi qui fouilles dans l'inspecteur...
+         enlève l'attribut "hidden" de la div juste en dessous ;)
+         ============================================================ -->
+    <div id="cachette" class="cachette" hidden data-indice="enlève-moi l'attribut hidden">
+      <img class="pixel" src="assets/catgirls/os-tan-95.png" width="100" height="100" alt="OS-tan 95, une anime girl des années 2000" loading="lazy">
+      <div>
+        <p><b>Bravo l'inspecteur !!!</b> Tu as trouvé la cachette secrète. OS-tan 95 te salue (=^･ω･^=)</p>
+        <p class="tiny">Indice pour la suite : les robots de ce site savent où se trouve la zone secrète...</p>
+      </div>
     </div>
   </div>
 
@@ -247,90 +328,42 @@
   <dialog class="win98" id="dialog" aria-labelledby="dialog-title">
     <div class="win98-title">
       <span id="dialog-title">Message</span>
-      <button type="button" class="win98-x" data-close aria-label="Fermer">×</button>
+      <button type="button" class="win98-x" aria-label="Fermer">×</button>
     </div>
     <div class="win98-body">
       <span class="win98-icon" id="dialog-icon" aria-hidden="true">⚠</span>
-      <p id="dialog-msg"></p>
+      <img class="win98-img" id="dialog-img" alt="" hidden>
+      <div class="win98-text">
+        <p id="dialog-msg"></p>
+        <pre class="win98-pre" id="dialog-pre" hidden></pre>
+      </div>
     </div>
     <div class="win98-actions" id="dialog-actions">
-      <button type="button" class="btn98" data-close>OK</button>
+      <button type="button" class="btn98">OK</button>
     </div>
   </dialog>
 
-  <!-- ================= Dessin de la catgirl (réutilisé partout) ================= -->
-  <svg width="0" height="0" class="svg-defs" aria-hidden="true" focusable="false">
-    <symbol id="catgirl" viewBox="0 0 200 250">
-      <!-- queue -->
-      <path d="M134 205 C 178 200, 192 156, 174 124 C 167 111, 180 100, 188 112" fill="none" stroke="#2a0a22" stroke-width="15" stroke-linecap="round"/>
-      <path d="M134 205 C 178 200, 192 156, 174 124 C 167 111, 180 100, 188 112" fill="none" style="stroke:var(--hair)" stroke-width="9" stroke-linecap="round"/>
-      <!-- cheveux arrière -->
-      <path d="M44 96 C 30 150, 36 196, 62 206 L 138 206 C 164 196, 170 150, 156 96 Z" style="fill:var(--hair-dark)" stroke="#2a0a22" stroke-width="3"/>
-      <!-- jambes et chaussures -->
-      <rect x="80" y="222" width="12" height="16" fill="#ffe2d0" stroke="#2a0a22" stroke-width="2.5"/>
-      <rect x="108" y="222" width="12" height="16" fill="#ffe2d0" stroke="#2a0a22" stroke-width="2.5"/>
-      <ellipse cx="85" cy="241" rx="11" ry="6" fill="#2a0a22"/>
-      <ellipse cx="115" cy="241" rx="11" ry="6" fill="#2a0a22"/>
-      <!-- robe -->
-      <path d="M72 160 L 128 160 L 152 226 L 48 226 Z" style="fill:var(--dress)" stroke="#2a0a22" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M48 226 q 6.5 9 13 0 q 6.5 9 13 0 q 6.5 9 13 0 q 6.5 9 13 0 q 6.5 9 13 0 q 6.5 9 13 0 q 6.5 9 13 0 q 6.5 9 13 0" fill="#fff" stroke="#2a0a22" stroke-width="2.5"/>
-      <path d="M88 168 L 100 182 L 112 168" fill="none" style="stroke:var(--dress-dark)" stroke-width="4" stroke-linejoin="round"/>
-      <!-- bras levés (pose "nya") -->
-      <path d="M76 168 C 62 162, 54 150, 52 136" fill="none" stroke="#2a0a22" stroke-width="13" stroke-linecap="round"/>
-      <path d="M76 168 C 62 162, 54 150, 52 136" fill="none" style="stroke:var(--dress)" stroke-width="8" stroke-linecap="round"/>
-      <path d="M124 168 C 138 162, 146 150, 148 136" fill="none" stroke="#2a0a22" stroke-width="13" stroke-linecap="round"/>
-      <path d="M124 168 C 138 162, 146 150, 148 136" fill="none" style="stroke:var(--dress)" stroke-width="8" stroke-linecap="round"/>
-      <!-- cou + collier à grelot -->
-      <rect x="90" y="142" width="20" height="18" fill="#ffe2d0" stroke="#2a0a22" stroke-width="2.5"/>
-      <rect x="80" y="152" width="40" height="8" rx="3" fill="#e8003d" stroke="#2a0a22" stroke-width="2.5"/>
-      <circle cx="100" cy="164" r="6" fill="#ffd400" stroke="#2a0a22" stroke-width="2.5"/>
-      <!-- oreilles de chat -->
-      <path d="M54 72 L 44 14 L 92 50 Z" style="fill:var(--hair)" stroke="#2a0a22" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M58 62 L 53 30 L 80 51 Z" fill="#ffadd6"/>
-      <path d="M146 72 L 156 14 L 108 50 Z" style="fill:var(--hair)" stroke="#2a0a22" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M142 62 L 147 30 L 120 51 Z" fill="#ffadd6"/>
-      <!-- visage -->
-      <path d="M50 92 C 50 50, 150 50, 150 92 C 150 128, 126 150, 100 150 C 74 150, 50 128, 50 92 Z" fill="#ffe2d0" stroke="#2a0a22" stroke-width="3"/>
-      <!-- frange -->
-      <path d="M46 98 C 38 40, 162 40, 154 98 L 146 84 L 140 100 L 128 80 L 118 98 L 106 78 L 98 96 L 88 78 L 78 98 L 70 82 L 60 100 L 54 86 Z" style="fill:var(--hair)" stroke="#2a0a22" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M48 92 C 40 120, 44 150, 58 168 C 60 140, 60 116, 62 100 Z" style="fill:var(--hair)" stroke="#2a0a22" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M152 92 C 160 120, 156 150, 142 168 C 140 140, 140 116, 138 100 Z" style="fill:var(--hair)" stroke="#2a0a22" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M80 58 q 12 -8 26 -4" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
-      <!-- nœud (optionnel) -->
-      <g style="display:var(--bow, none)">
-        <path d="M118 52 L 138 40 L 140 64 Z M118 52 L 100 38 L 98 62 Z" fill="#ff2e6e" stroke="#2a0a22" stroke-width="2.5" stroke-linejoin="round"/>
-        <circle cx="119" cy="52" r="5" fill="#ff7aa3" stroke="#2a0a22" stroke-width="2.5"/>
-      </g>
-      <!-- œil gauche (ouvert ou clin d'œil) -->
-      <g style="display:var(--open, inline)">
-        <ellipse cx="80" cy="116" rx="11" ry="14" fill="#1b0b2e"/>
-        <ellipse cx="80" cy="119" rx="8" ry="10" style="fill:var(--eyes)"/>
-        <circle cx="76" cy="110" r="4.5" fill="#fff"/>
-        <circle cx="84" cy="123" r="2" fill="#fff"/>
-      </g>
-      <path style="display:var(--wink, none)" d="M68 118 Q 80 108 92 118" fill="none" stroke="#1b0b2e" stroke-width="4" stroke-linecap="round"/>
-      <path d="M67 104 Q 80 96 94 104" fill="none" stroke="#1b0b2e" stroke-width="4" stroke-linecap="round"/>
-      <!-- œil droit -->
-      <ellipse cx="120" cy="116" rx="11" ry="14" fill="#1b0b2e"/>
-      <ellipse cx="120" cy="119" rx="8" ry="10" style="fill:var(--eyes)"/>
-      <circle cx="116" cy="110" r="4.5" fill="#fff"/>
-      <circle cx="124" cy="123" r="2" fill="#fff"/>
-      <path d="M106 104 Q 120 96 133 104" fill="none" stroke="#1b0b2e" stroke-width="4" stroke-linecap="round"/>
-      <!-- joues + bouche ":3" -->
-      <ellipse cx="66" cy="133" rx="8" ry="4" fill="#ff7fb5" opacity=".75"/>
-      <ellipse cx="134" cy="133" rx="8" ry="4" fill="#ff7fb5" opacity=".75"/>
-      <path d="M91 134 Q 95.5 141 100 134 Q 104.5 141 109 134" fill="none" stroke="#2a0a22" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M95 137.5 l 1.8 4 l 1.8 -3.4" fill="#fff" stroke="#2a0a22" stroke-width="1.2"/>
-      <!-- mains en pattes de chat -->
-      <circle cx="52" cy="132" r="11" fill="#fff" stroke="#2a0a22" stroke-width="3"/>
-      <circle cx="148" cy="132" r="11" fill="#fff" stroke="#2a0a22" stroke-width="3"/>
-      <g fill="#ff7fb5">
-        <circle cx="52" cy="135" r="4"/><circle cx="46" cy="127" r="2"/><circle cx="52" cy="125" r="2"/><circle cx="58" cy="127" r="2"/>
-        <circle cx="148" cy="135" r="4"/><circle cx="142" cy="127" r="2"/><circle cx="148" cy="125" r="2"/><circle cx="154" cy="127" r="2"/>
-      </g>
-    </symbol>
-  </svg>
+  <!-- Version imprimable (pourquoi tu imprimes un site web ???) -->
+  <div class="print-only" aria-hidden="true">
+<pre>
+           /\      /\
+          /  \____/  \
+         |  ~~    ~~  |
+         | (o)    (o) |     ... tu imprimes un site web ???
+          \    w     /
+       ____'.______.'____
+      /  ^   |    |   ^  \
+     (  ( )  | &lt;3 |  ( )  )
+      \_/    |____|    \_/
+            /  /\  \     ~~,
+           /__/  \__\       )
+           (__)  (__)    __/
+</pre>
+    <p>On est en 2003, pense aux arbres nya~ ♥ ~ rayro.moe</p>
+  </div>
 
+  <script src="eggs.js"></script>
   <script src="script.js"></script>
+  <script src="fun.js"></script>
 </body>
 </html>

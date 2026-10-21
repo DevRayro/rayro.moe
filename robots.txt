@@ -1,0 +1,8 @@
+# Kikoo le robot (ou le fouineur qui lit les robots.txt) !!! (=^･ω･^=)
+#
+#      /\_/\
+#     ( o.o )   surtout, n'allez PAS dans le dossier ci-dessous.
+#      > ^ <    vraiment. c'est privé. nya.
+
+User-agent: *
+Disallow: /zone-secrete-nya/

@@ -1,6 +1,13 @@
 /* =========================================================
    RaYrO.MoE ~ script "DHTML" (comme en 2003 mais en mieux)
    Tous les sons sont synthétisés en direct (Web Audio), aucun fichier audio.
+
+        ∧＿∧
+       （｡･ω･｡)つ━☆・*。     tu lis mon JavaScript ???
+       ⊂　　 ノ 　　　・゜+.    ouvre plutôt la console (F12)
+        しーＪ　　　°。+ *´¨)   et tape  aide()   nya~
+                    .· ´¸.·*´¨) ¸.·*¨)
+                     (¸.·´ (¸.·'* ☆
    ========================================================= */
 (() => {
   'use strict';
@@ -134,6 +141,24 @@
           noise({ at: t + x, d: 0.012 + Math.random() * 0.012, v: 0.03 + 0.28 * env * Math.random(), f: 1200 + Math.random() * 2200, q: 1.5, attack: 0.002 });
         }
       },
+      // Le "Wizz" de MSN : bzzz bzzz
+      wizz() {
+        if (!canSfx()) return;
+        const t = now();
+        for (let i = 0; i < 10; i++) tone({ type: 'sawtooth', f: i % 2 ? 140 : 110, at: t + i * 0.05, d: 0.05, v: 0.3 });
+        tone({ type: 'square', f: 880, f2: 1760, at: t + 0.55, d: 0.12, v: 0.2 });
+      },
+      boing() {
+        if (!canSfx()) return;
+        const t = now();
+        tone({ type: 'sine', f: 180, f2: 620, at: t, d: 0.25, v: 0.5 });
+        tone({ type: 'sine', f: 620, f2: 160, at: t + 0.22, d: 0.3, v: 0.4 });
+      },
+      sparkle() {
+        if (!canSfx()) return;
+        const t = now();
+        [1568, 1976, 2349, 2637, 3136, 3951].forEach((f, i) => tone({ type: 'sine', f, at: t + i * 0.06, d: 0.25, v: 0.15 }));
+      },
       // "Miaou" synthétique
       meow() {
         if (!canSfx()) return;
@@ -179,16 +204,21 @@
     let timer = null;
     const listeners = new Set();
 
+    // Mode "nightcore" (easter egg) : plus vite et plus aigu
+    let speed = 1;
+    let shift = 0;
+
     function scheduleStep(i, t) {
+      const st = STEP / speed;
       const bar = Math.floor(i / 8);
       const s = i % 8;
-      const note = MELODY[i];
-      tone({ type: 'square', f: midi(note), at: t, d: STEP * 0.9, v: 0.22, bus: musicBus });
-      if (s % 2 === 0) tone({ type: 'square', f: midi(note + 12), at: t + STEP * 0.5, d: STEP * 0.4, v: 0.05, bus: musicBus });
-      tone({ type: 'triangle', f: midi(ROOTS[bar] + (s % 2 ? 12 : 0)), at: t, d: STEP * 0.85, v: 0.5, bus: musicBus });
+      const note = MELODY[i] + shift;
+      tone({ type: 'square', f: midi(note), at: t, d: st * 0.9, v: 0.22, bus: musicBus });
+      if (s % 2 === 0) tone({ type: 'square', f: midi(note + 12), at: t + st * 0.5, d: st * 0.4, v: 0.05, bus: musicBus });
+      tone({ type: 'triangle', f: midi(ROOTS[bar] + shift + (s % 2 ? 12 : 0)), at: t, d: st * 0.85, v: 0.5, bus: musicBus });
       if (s === 0 || s === 4) tone({ type: 'sine', f: 150, f2: 45, at: t, d: 0.18, v: 0.9, bus: musicBus });
       if (s === 2 || s === 6) noise({ at: t, d: 0.12, v: 0.35, f: 1800, q: 0.7, bus: musicBus });
-      noise({ at: t + STEP * 0.5, d: 0.03, v: 0.12, type: 'highpass', f: 7000, bus: musicBus });
+      noise({ at: t + st * 0.5, d: 0.03, v: 0.12, type: 'highpass', f: 7000, bus: musicBus });
     }
 
     function tick() {
@@ -197,7 +227,7 @@
       if (nextTime < ctx.currentTime - 0.05) nextTime = ctx.currentTime + 0.05;
       while (nextTime < ctx.currentTime + 0.2) {
         scheduleStep(step, nextTime);
-        nextTime += STEP;
+        nextTime += STEP / speed;
         step = (step + 1) % MELODY.length;
       }
     }
@@ -223,6 +253,13 @@
       },
       onChange(fn) {
         listeners.add(fn);
+      },
+      setNightcore(on) {
+        speed = on ? 1.45 : 1;
+        shift = on ? 5 : 0;
+      },
+      get nightcore() {
+        return speed !== 1;
       },
     };
 
@@ -315,7 +352,8 @@
   const dialog = $('#dialog');
   const ICONS = { warn: '⚠', info: 'i', error: '✕', star: '★' };
 
-  function alert98(title, message, { icon = 'warn', buttons = [{ label: 'OK' }] } = {}) {
+  // image : { src, alt } affichée à la place de l'icône ; pre : texte ASCII art
+  function alert98(title, message, { icon = 'warn', buttons = [{ label: 'OK' }], image = null, pre = '', sound = true } = {}) {
     if (!dialog || typeof dialog.showModal !== 'function') {
       window.alert(message);
       return;
@@ -325,6 +363,18 @@
     const iconEl = $('#dialog-icon');
     iconEl.className = `win98-icon ${icon}`;
     iconEl.textContent = ICONS[icon] || ICONS.warn;
+    iconEl.hidden = Boolean(image);
+    const imgEl = $('#dialog-img');
+    imgEl.hidden = !image;
+    if (image) {
+      imgEl.src = image.src;
+      imgEl.alt = image.alt || '';
+    } else {
+      imgEl.removeAttribute('src');
+    }
+    const preEl = $('#dialog-pre');
+    preEl.hidden = !pre;
+    preEl.textContent = pre;
     const actions = $('#dialog-actions');
     actions.replaceChildren();
     buttons.forEach((b) => {
@@ -340,7 +390,7 @@
     });
     if (dialog.open) dialog.close();
     dialog.showModal();
-    Sound.sfx.error();
+    if (sound) Sound.sfx.error();
     const first = actions.querySelector('button');
     if (first) first.focus();
   }
@@ -510,7 +560,8 @@
     }
     const value = 13370 + visits;
     const counter = $('#counter');
-    counter.setAttribute('aria-label', String(value));
+    counter.setAttribute('aria-label', `Visiteur numéro ${value}`);
+    counter.dataset.value = String(value);
     counter.replaceChildren(...[...String(value).padStart(6, '0')].map((digit) => {
       const span = document.createElement('span');
       span.setAttribute('aria-hidden', 'true');
@@ -637,21 +688,35 @@
       '*ronronne*',
       'Monte le son pour la musik MIDI !!!',
       "Clique sur les nekos, elles adorent les câlins",
+      "Il paraît qu'il y a plein de secrets cachés ici... nya~",
+      'Les vrais fouineurs ouvrent la console (=^･ω･^=)',
     ];
     let i = 0;
-    const timer = setInterval(() => {
-      i = (i + 1) % phrases.length;
-      bubble.textContent = phrases[i];
+    let pausedUntil = 0;
+    const show = (text) => {
+      bubble.textContent = text;
       bubble.classList.remove('is-new');
       void bubble.offsetWidth;
       bubble.classList.add('is-new');
+    };
+    const timer = setInterval(() => {
+      if (Date.now() < pausedUntil) return;
+      i = (i + 1) % phrases.length;
+      show(phrases[i]);
     }, 6000);
+    // Utilisé par les easter eggs pour faire parler la mascotte
+    mascotSay = (text, ms = 5000) => {
+      if (!mascot.isConnected) return;
+      pausedUntil = Date.now() + ms;
+      show(text);
+    };
     $('#mascot-close').addEventListener('click', () => {
       clearInterval(timer);
       Sound.sfx.pop();
       mascot.remove();
     });
   }
+  let mascotSay = () => {};
 
   function setupFunnyAlerts() {
     const messages = {
@@ -676,6 +741,7 @@
       if (e.target.closest('input, textarea')) return;
       e.preventDefault();
       alert98('Erreur', 'Le clic droit est désactivé !!! Ne vole pas mes images >:( © RaYrO 2003', { icon: 'error' });
+      window.RayroEggs?.find('clicdroit');
     });
 
     // Popup "1 000 000ème visiteur", une fois par session
@@ -718,11 +784,18 @@
     $$('.menu a').forEach((el) => el.addEventListener('click', () => Sound.sfx.pop()));
   }
 
+  // Titre de l'onglet qui défile ; un easter egg peut imposer un autre titre
+  let titleOverride = null;
+  function setTitle(text) {
+    titleOverride = text;
+    if (text) document.title = text;
+  }
   function startTitleScroller() {
-    if (reduceMotion) return;
     const text = ' ~*~ BiEnVeNuE sUr RaYrO.MoE ~*~ nYa~ ♥ ';
+    if (reduceMotion) return;
     let i = 0;
     setInterval(() => {
+      if (titleOverride) return;
       document.title = text.slice(i) + text.slice(0, i);
       i = (i + 1) % text.length;
     }, 250);
@@ -741,7 +814,25 @@
     setupHoverSounds();
     startTitleScroller();
     if (reduceMotion) $$('marquee').forEach((m) => m.stop && m.stop());
+    enterListeners.splice(0).forEach((fn) => fn());
   }
+  const enterListeners = [];
+
+  // Petite API utilisée par fun.js (les easter eggs)
+  window.Rayro = {
+    Sound,
+    alert98,
+    reduceMotion,
+    setTitle,
+    say: (text, ms) => mascotSay(text, ms),
+    get entered() {
+      return siteStarted;
+    },
+    onEnter(fn) {
+      if (siteStarted) fn();
+      else enterListeners.push(fn);
+    },
+  };
 
   /* ---- Démarrage ---- */
   startCursorTrail();
